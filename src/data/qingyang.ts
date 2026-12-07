@@ -29,12 +29,5 @@ export const qingyangHubNodes = [
 
 export const qingyangStory = {
   badge: '中国算谷·智慧庆阳',
-  subtitle: '庆阳数据中心集群是全国十大国家数据中心集群之一。庆阳东数西算产业园区整体纳入首批国家级零碳园区建设名单。',
-  metricsDate: '2026-12-06',
-  sources: {
-    conference: 'https://www.yinxiangqingyang.com/2026/1206/970810.shtml',
-    intelligentShare: 'https://gansu.gscn.com.cn/system/2026/12/06/013592274.shtml',
-    cleanEnergy: 'https://www.gs.xinhua.org/20261206/c0fc09744643443da778b12489465ac2/c.html',
-    tokens: 'https://gansu.gscn.com.cn/system/2026/10/22/013571808.shtml'
-  }
+  subtitle: '全国一体化算力网络十大国家数据中心集群之一。'
 };

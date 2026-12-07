@@ -9,8 +9,25 @@ const scenePayload = {
 
 <div class="qingyang-compute-scene" data-qingyang-scene data-qingyang-payload={JSON.stringify(scenePayload)} aria-hidden="true">
   <canvas data-qingyang-canvas></canvas>
-  <div class="qingyang-compute-scene__overlay"></div>
 </div>
+
+<style>
+  .qingyang-compute-scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent),
+      linear-gradient(transparent, #000 9%, #000 91%, transparent);
+    mask-composite: intersect;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>
 
 <script>
   import { qingyangComputeScale, qingyangIntelligentShare } from '../data/qingyang';
@@ -57,11 +74,11 @@ const scenePayload = {
     scene.fog = new THREE.FogExp2(0x06101e, 0.028);
 
     const camera = new THREE.PerspectiveCamera(39, 1, 0.1, 150);
-    camera.position.set(2.7, 1.45, 16.8);
+    camera.position.set(0, 0.7, 16.8);
+    camera.lookAt(0.3, -0.16, 0);
 
     const stage = new THREE.Group();
     const stageTilt = { x: -1.56, y: -0.018, z: 0 };
-    stage.position.set(3.25, 0.18, 0.48);
     stage.rotation.set(stageTilt.x, stageTilt.y, stageTilt.z);
     stage.scale.setScalar(1.12);
     scene.add(stage);
@@ -82,7 +99,8 @@ const scenePayload = {
       nodeLayer.add(object.group);
       return { ...object, data: node };
     });
-    cardLayer.add(createHubCards(THREE, positionedHubNodes));
+    const hubCards = createHubCards(THREE, positionedHubNodes);
+    cardLayer.add(hubCards.group);
 
     const qingyang = nodeObjects.find((node) => node.data.isCore) || nodeObjects[0];
     const qingyangPosition = new THREE.Vector3(qingyang.data.x, MAP_SURFACE_Y + 0.045, qingyang.data.z);
@@ -133,7 +151,12 @@ const scenePayload = {
       const height = Math.max(1, Math.floor(rect.height));
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
+      camera.zoom = Math.min(1.14, camera.aspect * 0.64);
       camera.updateProjectionMatrix();
+      const compactMap = width < 550;
+      hubCards.secondary.visible = !compactMap;
+      hubCards.coreLabel?.scale.set(compactMap ? 4.2 : 2.36, compactMap ? 1.5 : 0.86, 1);
+      if (prefersReducedMotion.matches) renderer.render(scene, camera);
     }
 
     function render() {
@@ -155,7 +178,6 @@ const scenePayload = {
         particle.mesh.scale.setScalar(particle.baseScale * (0.75 + Math.sin(t * Math.PI * 2) * 0.28));
       });
 
-      camera.lookAt(1.62, -0.02, 1.78);
       renderer.render(scene, camera);
       if (!prefersReducedMotion.matches) frameId = window.requestAnimationFrame(render);
     }
@@ -164,11 +186,7 @@ const scenePayload = {
     observer.observe(root);
     resize();
 
-    if (prefersReducedMotion.matches) {
-      renderer.render(scene, camera);
-    } else {
-      frameId = window.requestAnimationFrame(render);
-    }
+    if (!prefersReducedMotion.matches) frameId = window.requestAnimationFrame(render);
 
     prefersReducedMotion.addEventListener?.('change', () => {
       window.cancelAnimationFrame(frameId);
@@ -510,7 +528,12 @@ const scenePayload = {
 
   function createHubCards(THREE, nodes) {
     const group = new THREE.Group();
+    const secondary = new THREE.Group();
+    group.add(secondary);
+    let coreLabel;
+
     nodes.forEach((node, index) => {
+      const layer = node.isCore ? group : secondary;
       const color = Number.parseInt(node.color.replace('#', '0x'));
       const cardX = node.cardX ?? node.x;
       const cardZ = node.cardZ ?? node.z;
@@ -533,7 +556,7 @@ const scenePayload = {
           blending: THREE.AdditiveBlending
         })
       );
-      group.add(connector);
+      layer.add(connector);
 
       const dot = new THREE.Mesh(
         new THREE.SphereGeometry(node.isCore ? 0.045 : 0.032, 10, 10),
@@ -546,11 +569,11 @@ const scenePayload = {
         })
       );
       dot.position.copy(cardPoint);
-      group.add(dot);
+      layer.add(dot);
 
       const card = new THREE.Sprite(
         new THREE.SpriteMaterial({
-          map: createHubCardTexture(THREE, node, color, index + 1),
+          map: createHubCardTexture(THREE, node, color),
           transparent: true,
           opacity: 0.98,
           depthTest: false,
@@ -560,9 +583,10 @@ const scenePayload = {
       card.position.set(cardX, cardY + 0.05, cardZ);
       card.renderOrder = 20 + index;
       card.scale.set(node.isCore ? 2.36 : 2.05, node.isCore ? 0.86 : 0.72, 1);
-      group.add(card);
+      layer.add(card);
+      if (node.isCore) coreLabel = card;
     });
-    return group;
+    return { group, secondary, coreLabel };
   }
 
   function createGrowthTower(THREE, timeline) {
@@ -710,7 +734,7 @@ const scenePayload = {
     return texture;
   }
 
-  function createHubCardTexture(THREE, node, color, order) {
+  function createHubCardTexture(THREE, node, color) {
     const canvas = document.createElement('canvas');
     const scale = 2;
     canvas.width = 620 * scale;
@@ -732,21 +756,17 @@ const scenePayload = {
     ctx.lineWidth = node.isCore ? 4 : 3;
     ctx.stroke();
 
-    ctx.fillStyle = accent;
-    ctx.font = '950 29px "PingFang SC", "Microsoft YaHei", sans-serif';
-    ctx.fillText(String(order).padStart(2, '0'), 38, 62);
-
     ctx.fillStyle = '#ffffff';
-    ctx.font = node.isCore ? '950 52px "PingFang SC", "Microsoft YaHei", sans-serif' : '950 45px "PingFang SC", "Microsoft YaHei", sans-serif';
-    ctx.fillText(node.name, 118, 80);
+    ctx.font = node.isCore ? '800 64px "PingFang SC", "Microsoft YaHei", sans-serif' : '750 56px "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillText(node.name, 44, 85);
 
     ctx.fillStyle = accent;
-    ctx.font = '900 26px "PingFang SC", "Microsoft YaHei", sans-serif';
-    ctx.fillText((node.provinces || []).slice(0, 2).join(' · '), 118, 122);
+    ctx.font = '650 33px "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillText((node.provinces || []).slice(0, 2).join(' · '), 44, 129);
 
     ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
-    ctx.font = '850 26px "PingFang SC", "Microsoft YaHei", sans-serif';
-    ctx.fillText(node.subtitle, 118, 164);
+    ctx.font = '650 34px "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.fillText(node.subtitle, 44, 173);
 
     ctx.strokeStyle = `${accent}80`;
     ctx.beginPath();
