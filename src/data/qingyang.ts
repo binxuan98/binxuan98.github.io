@@ -1,18 +1,21 @@
+export const qingyangComputeScale = '40.55万P';
+export const qingyangIntelligentShare = '99%';
+
 export const qingyangMetrics = [
-  { value: '30.6万P', label: '智算规模达到' },
-  { value: '12万亿次', label: '庆阳机房日均Token调用量，占全国近10%' },
-  { value: '99%+', label: '智算占比' },
-  { value: '85%+', label: '打造“绿电聚合+中广核绿电直连”绿电供应模式' }
+  { value: qingyangComputeScale, label: '庆阳数据中心集群智算规模' },
+  { value: qingyangIntelligentShare, label: '集群智算占比' },
+  { value: '1,004户', label: '累计注册落地数字企业' },
+  { value: '78个', label: '算力网“结对子”城市' }
 ];
 
 export const qingyangTimeline = [
-  { month: '2024', value: '5.1万P', label: '智算规模突破 5 万 P' },
-  { month: '2026.8', value: '21.5万P', label: '智算规模达到 21.5 万 P' },
-  { month: '当前', value: '30.6万P', label: '智算规模达到 30.6 万 P' }
+  { month: '2024年底', value: '5.1万P', label: '2024年底算力规模' },
+  { month: '2025年底', value: '11.4万P', label: '2025年底智算规模' },
+  { month: '2026.12.06', value: qingyangComputeScale, label: '2026年12月6日大会公布的智算规模' }
 ];
 
 export const qingyangHubNodes = [
-  { name: '庆阳', subtitle: '甘肃枢纽 · 30.6万P', lon: 107.64, lat: 35.73, provinces: ['甘肃省'], color: '#f3d98a', cardX: -3.95, cardZ: 2.85, isCore: true },
+  { name: '庆阳', subtitle: `甘肃枢纽 · ${qingyangComputeScale}`, lon: 107.64, lat: 35.73, provinces: ['甘肃省'], color: '#f3d98a', cardX: -3.95, cardZ: 2.85, isCore: true },
   { name: '中卫', subtitle: '宁夏枢纽', lon: 105.19, lat: 37.51, provinces: ['宁夏回族自治区'], color: '#4eeaff', cardX: -5.5, cardZ: 1.55 },
   { name: '和林格尔', subtitle: '内蒙古枢纽', lon: 111.82, lat: 40.38, provinces: ['内蒙古自治区'], color: '#72f29a', cardX: -1.8, cardZ: 3.6 },
   { name: '张家口', subtitle: '京津冀枢纽', lon: 114.88, lat: 40.82, provinces: ['河北省'], color: '#a8c7ff', cardX: 1.4, cardZ: 3.55 },
@@ -25,9 +28,13 @@ export const qingyangHubNodes = [
 ];
 
 export const qingyangStory = {
-  badge: '中国算谷 · 智慧庆阳',
-  title: '东数西算庆阳枢纽',
-  subtitle: '庆阳东数西算产业园区获批以整园创建国家级零碳园区，园区清洁能源消费占比已超85%，“中国算谷·智慧庆阳”城市品牌影响力持续提升。',
-  proof: '',
-  bottomline: '780户头部企业落地，算力网“结对子”城市达到64个，庆阳成为智算占比最高、增速最快、消纳最充分的数据中心集群'
+  badge: '中国算谷·智慧庆阳',
+  subtitle: '庆阳数据中心集群是全国十大国家数据中心集群之一。庆阳东数西算产业园区整体纳入首批国家级零碳园区建设名单。',
+  metricsDate: '2026-12-06',
+  sources: {
+    conference: 'https://www.yinxiangqingyang.com/2026/1206/970810.shtml',
+    intelligentShare: 'https://gansu.gscn.com.cn/system/2026/12/06/013592274.shtml',
+    cleanEnergy: 'https://www.gs.xinhua.org/20261206/c0fc09744643443da778b12489465ac2/c.html',
+    tokens: 'https://gansu.gscn.com.cn/system/2026/10/22/013571808.shtml'
+  }
 };

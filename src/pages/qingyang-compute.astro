@@ -15,17 +15,70 @@ import { qingyangMetrics, qingyangStory } from '../data/qingyang';
     <QingyangComputeScene />
     <div class="compute-hero-shell">
       <div class="compute-hero-copy">
-        <div class="qingyang-logo">{qingyangStory.badge}</div>
+        <div class="compute-wordmark" role="img" aria-label={qingyangStory.badge}>
+          <img src="/images/china-compute-valley-calligraphy.png" width="3402" height="1190" alt="中国算谷" />
+          <span aria-hidden="true">·</span>
+          <img src="/images/smart-qingyang-calligraphy.png" width="1938" height="601" alt="智慧庆阳" />
+        </div>
         <h1>
           <span>东数西算</span>
           <strong>庆阳枢纽</strong>
         </h1>
         <p class="compute-hero-lead">{qingyangStory.subtitle}</p>
-        {qingyangStory.proof && <p class="compute-hero-proof">{qingyangStory.proof}</p>}
         <MetricGrid items={qingyangMetrics} className="compute-hero-metrics" />
+        <p class="compute-source-note">
+          <time datetime={qingyangStory.metricsDate}>2026年12月6日</time>大会数据 ·
+          <a href={qingyangStory.sources.conference}>大会报道</a> ·
+          <a href={qingyangStory.sources.intelligentShare}>央视新闻</a>
+        </p>
       </div>
 
-      <p class="compute-hero-bottomline">{qingyangStory.bottomline}</p>
+      <p class="compute-hero-bottomline">
+        <a href={qingyangStory.sources.cleanEnergy}>园区清洁能源消费率达85%</a>
+        <a href={qingyangStory.sources.tokens}>机房日均词元调用量12万亿次 <time datetime="2026-10-20">（10月20日披露）</time></a>
+      </p>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .compute-wordmark {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 0.98fr);
+    align-items: center;
+    gap: clamp(7px, 0.7vw, 12px);
+    width: min(100%, 370px);
+    color: #fff4ca;
+    font-size: clamp(22px, 2vw, 32px);
+    line-height: 1;
+    filter: drop-shadow(0 3px 12px rgba(243, 217, 138, 0.18));
+  }
+
+  .compute-wordmark img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .compute-source-note {
+    color: rgba(255, 255, 255, 0.66);
+  }
+
+  .compute-hero-bottomline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 24px;
+  }
+
+  .compute-source-note a,
+  .compute-hero-bottomline a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .compute-hero-bottomline time {
+    white-space: nowrap;
+  }
+</style>
