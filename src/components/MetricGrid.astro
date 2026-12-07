@@ -1,12 +1,19 @@
 ---
 const { items = [], className = '' } = Astro.props;
+
+interface Metric {
+  value: string;
+  label: string;
+  date?: { iso: string; text: string };
+}
 ---
 
 <div class:list={['metric-grid', className]} aria-label="关键数据">
-  {items.map((item: { value: string; label: string }) => (
+  {items.map((item: Metric) => (
     <div>
       <strong>{item.value}</strong>
       <span>{item.label}</span>
+      {item.date && <time datetime={item.date.iso}>{item.date.text}</time>}
     </div>
   ))}
 </div>

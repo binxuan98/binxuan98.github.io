@@ -17,7 +17,7 @@ const scenePayload = {
     inset: 0;
     overflow: hidden;
     pointer-events: none;
-    mask-image: linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent),
+    mask-image: linear-gradient(90deg, transparent, #000 1%, #000 99%, transparent),
       linear-gradient(transparent, #000 7%, #000 93%, transparent);
     mask-composite: intersect;
   }
@@ -151,7 +151,7 @@ const scenePayload = {
       const height = Math.max(1, Math.floor(rect.height));
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
-      camera.zoom = Math.min(1.42, camera.aspect * 0.785);
+      camera.zoom = Math.min(1.47, camera.aspect * 0.81);
       camera.updateProjectionMatrix();
       const compactMap = width < 550;
       hubCards.secondary.visible = !compactMap;
@@ -163,7 +163,7 @@ const scenePayload = {
       const elapsed = (performance.now() - startedAt) / 1000;
       stage.rotation.x = stageTilt.x + Math.sin(elapsed * 0.045) * 0.01;
       stage.rotation.y = stageTilt.y + Math.sin(elapsed * 0.07) * 0.032;
-      const drift = Math.sin(elapsed * 0.18) * 0.14;
+      const drift = Math.sin(elapsed * 0.18) * 0.09;
       gridLayer.position.x = drift;
       flowLayer.position.x = drift;
       nodeLayer.position.x = drift;

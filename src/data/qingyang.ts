@@ -8,6 +8,20 @@ export const qingyangMetrics = [
   { value: '78个', label: '算力网“结对子”城市' }
 ];
 
+export const qingyangIndustryMetrics = [
+  { value: '9个', label: '已签约吉瓦级数据中心' },
+  { value: '50亿元', label: '数字经济产业引导基金' },
+  { value: '1亿元', label: '“词元券”政策规模' },
+  { value: '0.398元', label: '绿电聚合企业到户电价（每度）' },
+  { value: '12座', label: '全市已建成数据中心', date: { iso: '2026-11-20', text: '11月20日' } },
+  { value: '超11万架', label: '全市标准机架', date: { iso: '2026-11-20', text: '11月20日' } }
+];
+
+export const qingyangInvestmentMetrics = [
+  { value: '303亿元', label: '园区落地数字产业链企业累计完成投资', period: '2026年11月5日披露' },
+  { value: '+11.3%', label: '全市固定资产投资同比', period: '2026年前三季度' }
+];
+
 export const qingyangTimeline = [
   { month: '2024年底', value: '5.1万P', label: '2024年底算力规模' },
   { month: '2025年底', value: '11.4万P', label: '2025年底智算规模' },
@@ -28,6 +42,5 @@ export const qingyangHubNodes = [
 ];
 
 export const qingyangStory = {
-  badge: '中国算谷·智慧庆阳',
-  mapCaption: '全国一体化算力网络 · 八大枢纽节点 · 十个国家数据中心集群'
+  badge: '中国算谷·智慧庆阳'
 };

@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MetricGrid from '../components/MetricGrid.astro';
 import QingyangComputeScene from '../components/QingyangComputeScene.astro';
-import { qingyangMetrics, qingyangStory } from '../data/qingyang';
+import { qingyangIndustryMetrics, qingyangInvestmentMetrics, qingyangMetrics, qingyangStory } from '../data/qingyang';
 ---
 
 <BaseLayout
@@ -22,15 +22,32 @@ import { qingyangMetrics, qingyangStory } from '../data/qingyang';
         <p class="compute-hero-lead">东数西算 · 庆阳枢纽</p>
       </div>
 
-      <figure class="compute-map">
-        <div class="compute-map-view">
-          <QingyangComputeScene />
-        </div>
-        <figcaption>{qingyangStory.mapCaption}</figcaption>
-      </figure>
+      <div class="compute-map">
+        <QingyangComputeScene />
+      </div>
 
       <div class="compute-figures">
-        <MetricGrid items={qingyangMetrics} className="compute-hero-metrics" />
+        <section aria-labelledby="compute-metrics-heading">
+          <h2 id="compute-metrics-heading">算力与生态</h2>
+          <MetricGrid items={qingyangMetrics} className="compute-hero-metrics" />
+        </section>
+
+        <section aria-labelledby="industry-metrics-heading">
+          <h2 id="industry-metrics-heading">产业建设与配套</h2>
+          <MetricGrid items={qingyangIndustryMetrics} className="compute-hero-metrics" />
+        </section>
+
+        <section aria-labelledby="investment-metrics-heading">
+          <h2 id="investment-metrics-heading">投资进展</h2>
+          <div class="compute-investments">
+            {qingyangInvestmentMetrics.map((item) => (
+              <div class="compute-investment">
+                <strong>{item.value}</strong>
+                <p>{item.label}<span>{item.period}</span></p>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   </section>
@@ -41,11 +58,11 @@ import { qingyangMetrics, qingyangStory } from '../data/qingyang';
     --copy-inset: clamp(22px, 3.2vw, 56px);
     display: grid;
     grid-template-columns: clamp(224px, 18.5vw, 302px) minmax(0, 1fr);
-    grid-template-rows: 1fr 1fr;
+    grid-template-rows: auto 1fr;
     grid-template-areas:
       'copy map'
       'figures map';
-    gap: 28px clamp(8px, 1vw, 18px);
+    gap: clamp(24px, 4vh, 46px) clamp(8px, 1vw, 18px);
     min-height: 100svh;
     max-width: 1920px;
     margin-inline: auto;
@@ -54,7 +71,7 @@ import { qingyangMetrics, qingyangStory } from '../data/qingyang';
 
   .compute-hero-copy {
     grid-area: copy;
-    align-self: end;
+    padding-top: clamp(28px, 5.8vh, 65px);
   }
 
   .compute-wordmark {
@@ -86,29 +103,27 @@ import { qingyangMetrics, qingyangStory } from '../data/qingyang';
   }
 
   .compute-map {
-    grid-area: map;
-    display: grid;
-    grid-template-rows: minmax(440px, 1fr) auto;
-    min-width: 0;
-    margin: 0;
-  }
-
-  .compute-map-view {
     position: relative;
+    grid-area: map;
+    min-width: 0;
+    min-height: 440px;
     background: radial-gradient(ellipse at 53% 48%, #173245, transparent 73%);
-  }
-
-  .compute-map figcaption {
-    padding: 0 22px clamp(18px, 3vh, 34px);
-    color: #9eb2bc;
-    text-align: center;
-    font-size: 13px;
-    line-height: 1.5;
   }
 
   .compute-figures {
     grid-area: figures;
     align-self: start;
+    display: grid;
+    gap: clamp(17px, 2.7vh, 32px);
+    padding-bottom: 26px;
+  }
+
+  .compute-figures h2 {
+    margin: 0 0 9px;
+    color: #b6c9d2;
+    font-size: 13px;
+    font-weight: 560;
+    letter-spacing: 0.06em;
   }
 
   .compute-figures :global(.compute-hero-metrics) {
@@ -118,7 +133,7 @@ import { qingyangMetrics, qingyangStory } from '../data/qingyang';
   }
 
   .compute-figures :global(.compute-hero-metrics > div) {
-    padding: 10px 0 13px;
+    padding: clamp(8px, 1.3vh, 15px) 0;
     border-top: 1px solid rgba(157, 197, 210, 0.2);
   }
 
@@ -141,12 +156,58 @@ import { qingyangMetrics, qingyangStory } from '../data/qingyang';
     font-weight: 500;
   }
 
+  .compute-figures :global(.compute-hero-metrics time) {
+    display: block;
+    margin-top: 2px;
+    color: #9eb2bc;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .compute-investments {
+    padding: 0 10px;
+    background: rgba(125, 227, 239, 0.055);
+    border-left: 2px solid rgba(125, 227, 239, 0.42);
+  }
+
+  .compute-investment {
+    display: grid;
+    grid-template-columns: minmax(5.2em, max-content) minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+  }
+
+  .compute-investment + .compute-investment {
+    border-top: 1px solid rgba(157, 197, 210, 0.16);
+  }
+
+  .compute-investment strong {
+    color: #d7edef;
+    font-size: clamp(20px, 1.55vw, 27px);
+    font-weight: 620;
+    white-space: nowrap;
+  }
+
+  .compute-investment p {
+    margin: 0;
+    color: #bdcdd4;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .compute-investment span {
+    display: block;
+    margin-top: 3px;
+    color: #9eb2bc;
+  }
+
   @media (max-width: 850px) {
     .compute-hero-shell {
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto auto auto;
       grid-template-areas: 'copy' 'map' 'figures';
-      align-content: center;
+      align-content: start;
       gap: 16px;
       padding: 28px 0;
     }
@@ -157,11 +218,12 @@ import { qingyangMetrics, qingyangStory } from '../data/qingyang';
     }
 
     .compute-map {
-      grid-template-rows: clamp(215px, 64vw, 500px) auto;
+      min-height: clamp(215px, 64vw, 500px);
     }
 
-    .compute-map figcaption {
-      padding-bottom: 0;
+    .compute-hero-copy,
+    .compute-figures {
+      padding-block: 0;
     }
   }
 </style>
