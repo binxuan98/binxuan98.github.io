@@ -312,7 +312,7 @@
         display: grid;
         grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
         gap: 18px;
-        padding: 0 0 22px 32px;
+        padding: 0 0 18px 32px;
       }
 
       .briefing {
@@ -324,6 +324,7 @@
         gap: clamp(7px, 1vh, 12px);
         overflow: auto;
         scrollbar-width: thin;
+        container-type: inline-size;
       }
 
       mark {
@@ -347,6 +348,9 @@
       }
 
       .section {
+        display: flex;
+        flex: var(--list-gaps) 0 auto;
+        flex-direction: column;
         padding: 0;
       }
 
@@ -355,14 +359,17 @@
       }
 
       .section-industry {
+        --list-gaps: 5;
         --section-art: url("assets/section-industry-gpt2.webp");
       }
 
       .section-learning {
+        --list-gaps: 9;
         --section-art: url("assets/section-learning-gpt2.webp");
       }
 
       .section-research {
+        --list-gaps: 4;
         --section-art: url("assets/section-research-gpt2.webp");
       }
 
@@ -459,6 +466,8 @@
 
       .point-list {
         display: grid;
+        flex: 1 0 auto;
+        align-content: space-between;
         gap: 5.5px;
         padding: 0;
         margin: 0;
@@ -756,6 +765,19 @@
         figcaption { font-size: 12px; }
         .caption-note { font-size: 10px; }
       }
+
+      @media (min-width: 1200px) {
+        .point-list .long-point { font-size: clamp(10.1px, 1.3cqw, 15px); }
+        .long-point .compact-detail { font-size: 0.92em; }
+      }
+
+      @media (min-width: 3840px) and (min-height: 2160px) {
+        .stage {
+          width: 50vw;
+          height: 50vh;
+          zoom: 2;
+        }
+      }
     </style>
   </head>
   <body>
@@ -805,7 +827,7 @@
                 <li><span class="accent">2025年12月</span>　学校承办<mark>2026年甘肃省职业院校技能大赛</mark>有关赛项。</li>
                 <li><span class="accent">2026年5月</span>　获批省教育厅职教出海课程<span class="accent">2门</span>、推广培训课程<span class="accent">1门</span>，启动双语教材、培训课程标准和师资培训方案编制。</li>
                 <li><span class="accent">2026年11月</span>　联合科大讯飞开展<mark>Loomy AI实战工作坊</mark>，对接字节跳动<mark>TRAE</mark>筹备校园AI编程挑战赛。2026年累计<span class="accent">200人次</span>学生完成智能编程作品。</li>
-                <li><span class="accent">2026年11月</span>　《高职具身智能产业学院企业任务教学转化研究》获<mark>2026中国具身智能教育大会优秀论文特等奖</mark>，拟发表于教育部主管、清华大学主办的《计算机教育》。</li>
+                <li class="long-point"><span class="accent">2026年11月</span>　<span class="compact-detail">《高职具身智能产业学院企业任务教学转化研究》</span>获<mark>2026中国具身智能教育大会优秀论文特等奖</mark>，拟发表于《计算机教育》<span class="compact-detail">（教育部主管、清华大学主办）</span>。</li>
                 <li><span class="accent">2026年12月</span>　学校联合承办<mark>2026年中国算谷人工智能大赛</mark>，<span class="accent">80支队伍</span>参加现场决赛。</li>
                 <li><span class="accent">2026年</span>　创办<mark>AIGC智研社公众号</mark>，组织豆包模型数据标注训练<span class="accent">十余次</span>，开展语音、录屏和数据采集实践。</li>
                 <li><span class="accent">2026年</span>　建设<span class="accent">13门</span>在线精品课程资源，修订课程标准和教案，筹备申报<span class="accent">2门</span>省级精品在线开放课程，将企业项目、岗位标准和赛项任务引入课堂。</li>
@@ -822,7 +844,7 @@
                 </span>
               </h2>
               <ul class="point-list">
-                <li><span class="accent">高校协作</span>　联动<mark>兰州大学人工智能学院</mark>、<mark>复旦大学大数据学院</mark>，开展师资培养、专业建设和数字素养培训。对接天津中德、深圳信息、广东轻工等院校专家指导“双高”建设。</li>
+                <li class="long-point"><span class="accent">高校协作</span>　联动<mark>兰州大学人工智能学院</mark>、<mark>复旦大学大数据学院</mark>开展师资培养、专业建设和数字素养培训，对接<span class="compact-detail">天津中德、深圳信息、广东轻工</span>等院校专家指导“双高”建设。</li>
                 <li><span class="accent">平台对接</span>　对接<mark>教育部甘肃高等研究院庆阳分院</mark>、兰州大学庆阳研究院，围绕数算电融合推进政产学研用合作。两院于<span class="accent">2026年12月6日</span>揭牌。</li>
                 <li><span class="accent">实验室协作</span>　依托<mark>甘肃省人工智能与算力技术重点实验室</mark>，将算力调度、教育大模型部署、AI4S和智慧文旅案例引入教学。</li>
                 <li><span class="accent">重点项目</span>　参与兰州大学西部算力技术研究院<mark>《基于国产化异构智算资源的AI4S平台部署与应用研究》</mark>，项目经费<span class="accent">585万元</span>，<span class="accent">4名教师、4名学生</span>参与。</li>
@@ -840,6 +862,13 @@
                     <figcaption>
                       中国算谷人工智能大赛
                       <span class="caption-note">2026年12月，学校联合承办现场决赛</span>
+                    </figcaption>
+                  </figure>
+                  <figure data-source-date="2026-11">
+                    <img loading="eager" decoding="async" src="assets/qyvtc-202611-education-award-conference.webp" alt="2026中国具身智能教育大会现场，获奖教师手持优秀论文特等奖证书" width="1024" height="768" />
+                    <figcaption>
+                      优秀论文特等奖
+                      <span class="caption-note">2026中国具身智能教育大会现场 · 武汉</span>
                     </figcaption>
                   </figure>
                   <figure data-source-date="2026-11-26" data-source-url="https://www.qyvtc.cn/szxx/info/1054/10407.htm">
@@ -968,7 +997,7 @@
               <div class="image-column">
                 <div class="image-rail down">
                   <figure data-source-date="2026-12-06" data-source-url="https://www.yinxiangqingyang.com/2026/1206/970810.shtml">
-                    <img loading="eager" decoding="async" src="assets/qingyang-token-economy-poster-20261206.webp" alt="高天厚土 福地庆阳，庆阳数据中心集群智算规模40.55万P" width="836" height="1510" />
+                    <img loading="eager" decoding="async" src="assets/qingyang-compute-poster-4055.webp" alt="高天厚土 福地庆阳，庆阳数据中心集群智算规模40.55万P" width="841" height="1870" />
                     <figcaption>
                       高天厚土·福地庆阳
                       <span class="caption-note">截至2026年12月6日，庆阳集群智算规模达40.55万P</span>
@@ -979,13 +1008,6 @@
                     <figcaption>
                       中国算谷人工智能大赛颁奖
                       <span class="caption-note">2026年12月6日，获奖队伍在数字产业发展大会上领奖</span>
-                    </figcaption>
-                  </figure>
-                  <figure data-source-date="2026-11-08">
-                    <img loading="eager" decoding="async" src="assets/qyvtc-202611-education-award.webp" alt="数字信息系优秀论文特等奖与教学案例一等奖获奖喜报" width="1086" height="1448" />
-                    <figcaption>
-                      数字信息系获奖喜报
-                      <span class="caption-note">2026中国具身智能教育大会优秀论文特等奖</span>
                     </figcaption>
                   </figure>
 <figure data-source-date="2026-06-18">
